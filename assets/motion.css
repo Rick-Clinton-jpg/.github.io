@@ -2,6 +2,10 @@
 html.editorial-motion, .editorial-motion body { overflow-x: clip; }
 .motion-host { --unbuilt: 0; --travel: 0; --presence: 1; --direction: 1; }
 .motion-type, .motion-image { position: relative; }
+.motion-dust { position: relative; }
+.snap-dust { position: absolute; inset: 0; display: none; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+.editorial-motion .motion-dust.motion-fragmenting > .snap-dust { display: block; }
+.editorial-motion .motion-dust:is(.motion-fragmenting, .motion-gone) > :is(picture, img, .room-objects, .typing-code, .typing-hand) { opacity: 0; }
 .motion-type > .motion-original { display: block; }
 .motion-host > .motion-fragments { display: none; position: absolute; inset: 0; pointer-events: none; user-select: none; }
 .motion-host .motion-piece {
@@ -64,4 +68,6 @@ html.editorial-motion, .editorial-motion body { overflow-x: clip; }
   .motion-host, .editorial-motion .motion-atom { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .motion-host .motion-original { opacity: 1 !important; }
   .motion-host > .motion-fragments { display: none !important; }
+  .motion-host > .snap-dust { display: none !important; }
+  .motion-dust > :is(picture, img, .room-objects) { opacity: 1 !important; }
 }

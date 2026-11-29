@@ -7,7 +7,7 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
   // Tuning: where on the screen pieces assemble and break up, and how far they travel.
-  const FRAGMENT_KINDS = ['type', 'image', 'diagram'];
+  const FRAGMENT_KINDS = ['type', 'image', 'diagram', 'dust'];
   const BLOCK_TRAVEL = 28;            // px a text block slides; keep in step with motion.css
   const ENTER = { fragment: { end: 0.58, span: 0.38 }, block: { end: 0.72, span: 0.26 } };
   const EXIT_START = 0.26;            // break-up starts when the bottom edge is this far below the header (share of screen height)
@@ -35,7 +35,13 @@
     const { element, kind } = record;
     if (kind === 'diagram') {
       record.parts = Array.from(element.children).filter(child =>
-        !['defs', 'title', 'desc'].includes(child.tagName.toLowerCase()));
+        !['defs', 'title', 'desc'].includes(child.tagName.toLowerCase())).map(child => {
+          // The artwork keeps its own transforms and experiment state inside this group.
+          const group = document.createElementNS(element.namespaceURI, 'g');
+          child.replaceWith(group);
+          group.append(child);
+          return group;
+        });
     } else {
       const layer = document.createElement('span');
       layer.className = 'motion-fragments';
@@ -108,10 +114,56 @@
     });
   }
 
+  // Sample the artwork once per grain. A single canvas leaves links, the animated
+  // room image and its interactive props in place without cloning the GIF.
+  function paintDust(record, amount) {
+    const { element } = record;
+    const source = record.source ||= element.querySelector('img');
+    if (!source.complete || !source.naturalWidth) return false;
+    if (!record.layer) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return false;
+      canvas.className = 'snap-dust';
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.width = element.matches('.living-stage') ? 836 : 120;
+      canvas.height = Math.round(canvas.width * element.clientHeight / Math.max(1, element.clientWidth));
+      ctx.imageSmoothingEnabled = false;
+      record.context = ctx;
+      record.parts = [];
+      let seed = 731;
+      const random = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);
+      const size = canvas.width > 120 ? 13 : 6;
+      for (let y = 0; y < canvas.height; y += size) {
+        for (let x = 0; x < canvas.width; x += size) {
+          record.parts.push({ x, y, w: Math.min(size, canvas.width - x), h: Math.min(size, canvas.height - y),
+            delay: 0.52 * x / canvas.width + 0.2 * random(),
+            dx: size * (random() * 8 - 2), dy: size * (1 + random() * 8) });
+        }
+      }
+      element.append(canvas);
+      record.layer = canvas;
+    }
+    const ctx = record.context;
+    const { width, height } = record.layer;
+    const scaleX = source.naturalWidth / width;
+    const scaleY = source.naturalHeight / height;
+    ctx.clearRect(0, 0, width, height);
+    for (const { x, y, w, h, delay, dx, dy } of record.parts) {
+      const t = clamp((Math.abs(amount) - delay) / 0.28);
+      if (t === 1) continue;
+      ctx.globalAlpha = 1 - t * t;
+      ctx.drawImage(source, x * scaleX, y * scaleY, w * scaleX, h * scaleY,
+        x + dx * t, y + Math.sign(amount) * dy * t, w * (1 - t * 0.82), h * (1 - t * 0.82));
+    }
+    return true;
+  }
+
   function teardown(record) {
     if (!record.layer) return;
     record.layer.remove();
     record.layer = null;
+    record.context = null;
     record.parts = null;
     record.last = null;
     record.element.classList.remove('motion-fragmenting', 'motion-gone');
@@ -122,7 +174,13 @@
     record.last = amount;
     const { element, kind } = record;
     const distance = Math.abs(amount);
-    if (FRAGMENT_KINDS.includes(kind)) {
+    if (kind === 'dust') {
+      const moving = distance > 0.001 && distance < 0.999;
+      const painted = moving && paintDust(record, amount);
+      element.classList.toggle('motion-fragmenting', painted);
+      element.classList.toggle('motion-gone', distance >= 0.999 && Boolean(record.layer));
+      if (moving && !painted) record.last = null;
+    } else if (FRAGMENT_KINDS.includes(kind)) {
       if (!record.parts && distance > 0) fragments(record);
       // Fully dissolved: nothing is drawn, so the pieces need no graphics memory at all.
       const gone = distance > 0.995;
@@ -160,14 +218,20 @@
     measurements.forEach(([record, rect]) => {
       if (!rect.height || !rect.width) return;
       let amount = 0;
-      if (!record.element.matches(':focus-within')) {
+      const focused = record.kind === 'dust'
+        ? record.element.querySelector(':focus-visible') || record.element.closest('summary:focus-visible')
+        : record.element.matches(':focus-within');
+      if (!focused) {
         const zone = FRAGMENT_KINDS.includes(record.kind) ? ENTER.fragment : ENTER.block;
         // Content on the first screen is already in view at rest, so it never assembles on scroll.
         const firstScreen = rect.top + scrollY < height * 0.9;
         const entering = firstScreen ? 0 : smooth((rect.top - height * zone.end) / (height * zone.span)) * endReveal;
         // Nothing breaks up while the page rests at the top.
         const startHold = smooth(scrollY / (height * 0.18));
-        const leaving = smooth((header + height * EXIT_START - rect.bottom) / (height * EXIT_SPAN)) * startHold;
+        const exitHeight = Math.min(rect.height, height);
+        const leaving = record.element.classList.contains('living-stage')
+          ? smooth((header + exitHeight * 0.90 - rect.bottom) / (exitHeight * 0.85)) * startHold
+          : smooth((header + height * EXIT_START - rect.bottom) / (height * EXIT_SPAN)) * startHold;
         amount = leaving > 0 ? -leaving : entering;
         if (record.intro && intro > Math.abs(amount)) amount = intro;
       }
@@ -182,7 +246,8 @@
     initialized = true;
     register('.hero-name, .hero-tag, .feature-title, .work-heading h2, .work-copy h3, .research-section h2, .audit-section h2, .writing-section h2, .about-section h2', 'type');
     register('.hero-stage:not(.living-stage), .work-art, .feature-visual', 'image');
-    register('.layout-graph', 'diagram');
+    register('.living-stage, .atlas-art', 'dust');
+    register('.layout-graph, .study-drawing, .mirror-drawing, .question-links svg', 'diagram');
     register('.section-marker, .group-head', 'rule');
     register('.hero-lede, .hero-about, .hero-side, .hero-under, .feature-copy > p, .feature-copy > h3, .feature-links, .feature-graph figcaption, .facts > div, .work-heading > p, .work-copy > .index, .work-copy > .purpose, .spec > div, .entry-end, .research-intro > p, .research-ledger > article, .audit-lede, .audit-row, .audit-section .toggle, .paper, .about-grid > p, .timeline > .tl, .footer-call, .footer-grid, .fine', 'block');
     observer = new IntersectionObserver(entries => {
@@ -216,7 +281,14 @@
     enabled = !preference.matches;
     if (enabled) {
       initialize();
-      opening = window.scrollY < 10 && !location.hash ? performance.now() : 0;
+      const atOpening = () => window.scrollY < 10 && (!location.hash || location.hash === '#top');
+      opening = atOpening() ? performance.now() : 0;
+      const roomImage = document.querySelector('.living-stage picture img');
+      if (opening && roomImage && !roomImage.complete) {
+        roomImage.addEventListener('load', () => {
+          if (enabled && atOpening()) { opening = performance.now(); schedule(); }
+        }, { once: true });
+      }
       document.documentElement.classList.add('editorial-motion');
       records.forEach(record => {
         const rect = record.element.getBoundingClientRect();
