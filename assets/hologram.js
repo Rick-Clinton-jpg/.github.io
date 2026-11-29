@@ -80,7 +80,7 @@
       outline.classList.add('departed');
       drawing.classList.add('arriving');
       location.hash = link.hash;
-      drawing.closest('figure').scrollIntoView({behavior:'instant', block:'start'});
+      document.getElementById(link.hash.slice(1)).scrollIntoView({behavior:'instant', block:'start'});
       action.focus({preventScroll:true});
     });
     transition.finished.then(() => {

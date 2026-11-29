@@ -8,7 +8,7 @@
     ['perk-figure', 'Perk Lab', 'Step through the pilot until the index and the file disagree.'],
     ['mirage-figure', 'Mirage', 'Verify the record, edit it, then verify the same signature again.'],
     ['trust-boundary', 'Repository atlas', 'Inspect the two data types, then reveal what the gate missed.'],
-    ['security', 'Security research', 'Compare the vendor outcomes, including the closed reports.'],
+    ['security', 'Security research', 'Read the MSRC recognition for two September reports.'],
     ['failures', 'Failure audit', 'Find Warden on the scale, then open its finding.'],
     ['writing', 'Papers', 'Pick a paper to follow a research question in depth.'],
     ['background', 'Background', 'See the operations work behind the research.']
