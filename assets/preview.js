@@ -1,22 +1,4 @@
 (() => {
-  const stage = document.querySelector('.hero-stage');
-  const photo = stage.querySelector('picture img');
-  const pins = [...stage.querySelectorAll('.poster-pin')];
-  function placePins() {
-    const scale = Math.max(photo.clientWidth / 836, photo.clientHeight / 470);
-    const outline = stage.querySelector('.poster-outline');
-    outline.style.left = (photo.clientWidth / 2 + (249 - 418) * scale) + 'px';
-    outline.style.top = (photo.clientHeight / 2 + (84 - 235) * scale) + 'px';
-    outline.style.width = (138 * scale) + 'px';
-    outline.style.height = (157 * scale) + 'px';
-    for (const pin of pins) {
-      pin.style.left = (photo.clientWidth / 2 + (Number(pin.dataset.x) - 418) * scale) + 'px';
-      pin.style.top = (photo.clientHeight / 2 + (201 - 235) * scale) + 'px';
-    }
-  }
-  new ResizeObserver(placePins).observe(photo);
-  placePins();
-
   // First twelve hex digits of SHA-256 over the UTF-8 text "original".
   const sampleHash = '0682c5f2076f…';
   document.querySelector('.hash-before').textContent = sampleHash;

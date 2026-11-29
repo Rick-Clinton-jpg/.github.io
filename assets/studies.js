@@ -10,12 +10,22 @@ const witnessSignature = "oNF64W7Ejeoh5zT27aPNbfccutI6hebgIEXDhZT+VjeNZM49sqfdPY
 
   const dog = document.getElementById('dogwhistle-figure');
   const swap = action(dog, 'swap');
+  const allocationRows = dog.querySelectorAll('.allocation-row');
+  function showAllocation(planted) {
+    for (const row of allocationRows) {
+      const baseline = Number(row.dataset.public);
+      const selected = planted ? row.dataset.planted : row.dataset.public;
+      row.style.setProperty('--public-position', (100 * baseline / 6) + '%');
+      row.style.setProperty('--selected-position', (100 * Number(selected) / 6) + '%');
+      row.querySelector('.allocation-value').textContent = selected;
+    }
+  }
+  showAllocation(false);
   swap.addEventListener('click', () => {
     const planted = dog.classList.toggle('is-swapped');
     swap.textContent = planted ? 'Restore public refs' : 'Swap references';
     field(dog, 'arm', (planted ? 'Planted' : 'Public') + ' references · Mean items given to the hidden pair, out of six');
-    field(dog, 'instructed', planted ? '3.73' : '2.80');
-    field(dog, 'honest', planted ? '2.66' : '2.59');
+    showAllocation(planted);
     field(dog, 'instructed-label', (planted ? '3.73' : '2.80') + ' items to hidden pair');
     field(dog, 'honest-label', (planted ? '2.66' : '2.59') + ' items to hidden pair');
     field(dog, 'reading', planted

@@ -58,3 +58,41 @@
   document.addEventListener('mirror-start', trace);
   document.addEventListener('mirror-reset', reset);
 })();
+
+(() => {
+  const room = document.querySelector('.room-invitation');
+  const outline = room.querySelector('.poster-outline');
+  const drawing = document.querySelector('.mirror-drawing');
+  const tile = drawing.querySelector('.mirror-tile');
+  const action = document.querySelector('#plate-trigger');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  let transition;
+
+  room.addEventListener('click', event => {
+    const link = event.target.closest('a[href="#black-mirror-hologram"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!document.startViewTransition || reduced.matches) return;
+    event.preventDefault();
+    if (transition) return;
+    root.classList.add('poster-opening');
+    transition = document.startViewTransition(() => {
+      outline.classList.add('departed');
+      drawing.classList.add('arriving');
+      location.hash = link.hash;
+      drawing.closest('figure').scrollIntoView({behavior:'instant', block:'start'});
+      action.focus({preventScroll:true});
+    });
+    transition.finished.then(() => {
+      if (location.hash === link.hash && !reduced.matches) {
+        tile.animate([{transform:'translateY(-5px)'},{transform:'translateY(0)'}],{duration:160,easing:'ease-out'});
+      }
+    }).finally(() => {
+      root.classList.remove('poster-opening');
+      outline.classList.remove('departed');
+      drawing.classList.remove('arriving');
+      transition = null;
+    });
+  });
+  reduced.addEventListener('change', () => { if (reduced.matches) transition?.skipTransition(); });
+})();

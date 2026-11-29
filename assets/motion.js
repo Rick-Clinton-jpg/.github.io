@@ -181,7 +181,7 @@
     if (initialized) return;
     initialized = true;
     register('.hero-name, .hero-tag, .feature-title, .work-heading h2, .work-copy h3, .research-section h2, .audit-section h2, .writing-section h2, .about-section h2', 'type');
-    register('.hero-stage, .work-art, .feature-visual', 'image');
+    register('.hero-stage:not(.living-stage), .work-art, .feature-visual', 'image');
     register('.layout-graph', 'diagram');
     register('.section-marker, .group-head', 'rule');
     register('.hero-lede, .hero-about, .hero-side, .hero-under, .feature-copy > p, .feature-copy > h3, .feature-links, .feature-graph figcaption, .facts > div, .work-heading > p, .work-copy > .index, .work-copy > .purpose, .spec > div, .entry-end, .research-intro > p, .research-ledger > article, .audit-lede, .audit-row, .audit-section .toggle, .paper, .about-grid > p, .timeline > .tl, .footer-call, .footer-grid, .fine', 'block');
