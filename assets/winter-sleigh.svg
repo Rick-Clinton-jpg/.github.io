@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 98">
+<defs>
+  <linearGradient id="coat" x2=".3" y2="1"><stop stop-color="#cc9b63"/><stop offset=".6" stop-color="#b87a4e"/><stop offset="1" stop-color="#865138"/></linearGradient>
+  <linearGradient id="lacquer" x2=".25" y2="1"><stop stop-color="#cf5849"/><stop offset=".6" stop-color="#a2383e"/><stop offset="1" stop-color="#752837"/></linearGradient>
+  <linearGradient id="brass"><stop stop-color="#b38a4f"/><stop offset=".46" stop-color="#fff0bd"/><stop offset="1" stop-color="#d6a653"/></linearGradient>
+  <g id="deer">
+    <!-- The far legs travel on the return stroke. -->
+    <g fill="none" stroke="#81563e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M35 47l-2 12 11 5 3 4"><animateTransform attributeName="transform" type="rotate" values="-26 35 47;18 35 47;-26 35 47" dur=".67s" repeatCount="indefinite"/></path>
+      <path d="M56 45l6 10 10 3 4 4"><animateTransform attributeName="transform" type="rotate" values="25 56 45;-27 56 45;25 56 45" dur=".67s" repeatCount="indefinite"/></path>
+    </g>
+    <g fill="none" stroke="#bc895e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M33 45l-4 12-13 3-4 4"><animateTransform attributeName="transform" type="rotate" values="24 33 45;-20 33 45;24 33 45" dur=".67s" repeatCount="indefinite"/></path>
+      <path d="M52 44l2 12 13 8 6 1"><animateTransform attributeName="transform" type="rotate" values="-21 52 44;23 52 44;-21 52 44" dur=".67s" repeatCount="indefinite"/></path>
+    </g>
+    <path d="M7 29l10-5q4-8 10-5l4 10q2 6 12 4c9-2 16-2 20 2l6-4q-1 8-8 9 1 8-7 10-7 2-15-2-12 4-16-8l-3-10q-11 7-13 3z" fill="url(#coat)" stroke="#714a37" stroke-width="1"/>
+    <path d="m25 23 8-7q2 9-6 10" fill="#c29463"/><path d="M22 21q-5-6-6-14m3 9-8-4m5-4-3-4m12 17q-1-8 6-16m-5 10 8-4m-5-3-1-5" fill="none" stroke="#e6c795" stroke-linecap="round" stroke-width="2"/>
+    <path d="m22 31 4 6 4-2-1 5 4-2-2 6q-6-2-9-13" fill="#ead6b1"/><path d="m26 37 7-4" stroke="#8c3940" stroke-width="3"/><circle cx="30" cy="37" r="1.8" fill="#f9d787"/><circle cx="20" cy="26" r="1.2" fill="#2d2923"/><circle cx="8" cy="30" r="1.9" fill="#513735"/>
+  </g>
+</defs>
+<!-- The reins dip between each team member and run back to Santa’s mitten. -->
+<g fill="none" stroke="#e6c892" stroke-linecap="round"><path d="M30 38q32 26 74 4 32 23 69 6 33 23 85-1" stroke-width="1.5"/><path d="M30 40q37 27 74 4 32 23 70 6 36 23 85-1" stroke-width=".65"/></g>
+<g transform="translate(0 0)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur=".67s" repeatCount="indefinite"/><use href="#deer"/></g></g>
+<g transform="translate(75 5)"><g><animateTransform attributeName="transform" type="translate" values="0 -2;0 1;0 -2" dur=".67s" repeatCount="indefinite"/><use href="#deer"/></g></g>
+<g transform="translate(147 11)"><use href="#deer"/></g>
+<!-- Parcel sack, fur-trimmed coat and slouched cap. -->
+<path d="M308 58q-7-12 2-21l9-6-4-8 8 2 5-5 1 9 6-3-4 9q16 12 12 29z" fill="#b28750" stroke="#715838" stroke-width="1.3"/><path d="m317 33 11-2m-7 5q-10 8-9 16m15-17 5 11" fill="none" stroke="#795a3d" stroke-width="1.6"/>
+<path d="M275 41q9-6 17 4 7 8 8 24l-33-1 1-15-11 1-7-6 4-5 8 4z" fill="url(#lacquer)" stroke="#6d3235"/>
+<path d="m252 44 5 3-2 7-6-2z" fill="#efe8cc"/><path d="M250 46q-7-7-8-4l4 5q-9-3-8 0 4 5 11 5z" fill="#5c775e"/>
+<path d="M273 25q8-6 15 1l-1 12-12 6-5-9-5-1q-1-4 5-5z" fill="#dfac87"/>
+<path d="M270 33q3 3 5 0 4-1 6 2l5-8q7 1 4 11-2 9-12 14l-1-4-5 2 1-5q-7-2-5-7l-4 1q0-4 6-6z" fill="#faf0d8"/>
+<path d="M269 27q5-13 14-14c9 1 11 11 21 11l-4 4q-8 1-14-4z" fill="#b44146"/><path d="M267 26q7-5 19-5l1 5q-10 0-18 5z" fill="#fff4dc"/><circle cx="302" cy="27" r="3.7" fill="#fff4dc"/><circle cx="273" cy="30" r="1" fill="#463128"/>
+<!-- Bentwood sleigh, gilded scroll and a powdery back rim. -->
+<path d="M233 50q-3 9 6 15 18 11 49 8l31-3q15-1 23-12l3-7q-12 7-25 5-11-2-21 2-24 10-40 4-13-4-16-14-1-5-6-5-7 0-7 6 0 5 5 5 3 0 3-3" fill="url(#lacquer)" stroke="url(#brass)" stroke-width="2.3"/>
+<path d="m259 71 5 12m46-14 6 11m-82-6q2 14 20 13l70-6q14-1 20-7" fill="none" stroke="url(#brass)" stroke-width="3.1" stroke-linecap="round"/>
+<path d="M267 67q18 4 31-2l20-2m-27 2 4-3 4 2-4 3z" fill="none" stroke="#efd28a" stroke-width="1.2"/>
+<path d="M299 57q7-6 13-5 5-4 12 0 7-3 11 0l8-3q4-1 4 2-1 3-7 4-3 5-7 1-5 2-8 0-12-3-26 1z" fill="#fff4dc"/>
+</svg>

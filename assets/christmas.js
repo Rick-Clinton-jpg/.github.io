@@ -651,11 +651,75 @@
     };
   }
 
+  function buildSleigh() {
+    const sky = document.createElement('div');
+    sky.className = 'sleigh-sky';
+    sky.setAttribute('aria-hidden', 'true');
+    const sled = new Image();
+    sled.alt = '';
+    sled.src = 'assets/winter-sleigh.svg';
+    sled.className = 'santa-sleigh';
+    sky.append(sled);
+    document.body.append(sky);
+
+    let enabled = false;
+    let nextPass, snowfall, flight;
+    const passInterval = 15000;
+
+    function cross() {
+      nextPass = setTimeout(cross, passInterval);
+      if (!sled.complete || !sled.naturalWidth) return;
+      const width = sled.getBoundingClientRect().width;
+      const journey = innerWidth + width;
+      const duration = innerWidth < 640 ? 5800 : 7600;
+      const path = [[0, 0], [0.32, -12], [0.67, 3], [1, -8]];
+      sled.style.visibility = 'visible';
+      flight = sled.animate(path.map(([offset, y]) => ({
+        offset, transform: `translate(${innerWidth - offset * journey}px,${y}px)`
+      })), {duration, easing:'linear'});
+
+      // Release each flake in viewport space, so it falls behind the moving sled.
+      snowfall = setInterval(() => {
+        const box = sled.getBoundingClientRect();
+        const x = box.left + box.width * 0.974;
+        if (x < 0 || x > innerWidth) return;
+        const flake = document.createElement('i');
+        flake.className = 'sleigh-flake';
+        flake.style.left = x + 'px';
+        flake.style.top = (box.top + box.height * 0.54) + 'px';
+        const size = 2 + Math.random() * 3;
+        flake.style.width = flake.style.height = size + 'px';
+        sky.append(flake);
+        const fall = flake.animate([
+          {transform:'translate(0,0)',opacity:0.95},
+          {transform:`translate(${Math.random()*18-6}px,${32+Math.random()*32}px)`,opacity:0}
+        ], {duration:900+Math.random()*420,easing:'ease-in'});
+        fall.onfinish = () => flake.remove();
+      }, 105);
+      flight.onfinish = () => {
+        clearInterval(snowfall);
+        sled.style.visibility = 'hidden';
+      };
+    }
+
+    function sync() {
+      clearTimeout(nextPass);
+      clearInterval(snowfall);
+      flight?.cancel();
+      sled.style.visibility = 'hidden';
+      sky.querySelectorAll('.sleigh-flake').forEach(flake => flake.remove());
+      if (enabled && !document.hidden && !reduceMotion.matches) nextPass = setTimeout(cross, 1600);
+    }
+    document.addEventListener('visibilitychange', sync);
+    reduceMotion.addEventListener('change', sync);
+    return on => { enabled = on; sync(); };
+  }
+
   function buildSnowToggle(setSnow) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'xmas-toggle';
-    button.setAttribute('aria-label', 'Falling snow');
+    button.setAttribute('aria-label', 'Falling snow and Santa’s sleigh');
     const icon = ['...#...', '.#.#.#.', '..###..', '#######', '..###..', '.#.#.#.', '...#...'];
     let rects = '';
     icon.forEach((row, y) => [...row].forEach((c, x) => { if (c === '#') rects += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }));
@@ -679,5 +743,7 @@
 
   buildRoom();
 
-  buildSnowToggle(buildSnow());
+  const setSnow = buildSnow();
+  const setSleigh = buildSleigh();
+  buildSnowToggle(on => { setSnow(on); setSleigh(on); });
 })();
