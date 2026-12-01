@@ -26,32 +26,61 @@
 @media (max-width: 900px) { .xmas-head { display: block; } .xmas-head p { margin-top: 18px; } }
 @media (max-width: 640px) { .xmas-room { padding-bottom: 65px; } .xmas-head h2 { font-size: 55px; } }
 
-/* Snow over the page, under the sticky header. */
-.xmas-snow { position: fixed; inset: 0; z-index: 40; width: 100vw; height: 100vh; pointer-events: none; image-rendering: pixelated; }
-.xmas-snow[hidden] { display: none; }
-
-/* Snowman bottom-left, tree bottom-right. */
-.xmas-corner { position: fixed; bottom: 0; z-index: 45; width: 66px; height: 96px; pointer-events: none; image-rendering: pixelated; transition: opacity .35s ease, translate .35s ease; }
-.xmas-snowman { left: 10px; }
-.xmas-tree { right: 10px; }
-html.xmas-away .xmas-corner { opacity: 0; translate: 0 24px; }
-
-/* Snow on/off button. */
-.xmas-toggle { position: fixed; left: 86px; bottom: 14px; z-index: 46; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 7px 9px; border: 1px solid #1C211E; border-radius: 999px; background: #F4F1EA; color: #1C211E; box-shadow: 2px 2px 0 #1C211E; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: left .35s ease; }
-.xmas-toggle svg { fill: #3E6AA8; }
-.xmas-toggle[aria-pressed="false"] svg { fill: #9AA19C; }
-.xmas-toggle:focus-visible { outline: 2px solid #AD593E; outline-offset: 2px; }
-html.xmas-away .xmas-toggle { left: 14px; }
-
-@media (max-width: 640px) {
-  .xmas-corner { width: 44px; height: 64px; }
-  .xmas-snowman { left: 6px; }
-  .xmas-tree { right: 6px; }
-  .xmas-toggle { left: 56px; bottom: 10px; padding: 6px 9px 6px 7px; font-size: 10px; }
-  html.xmas-away .xmas-toggle { left: 10px; }
+/* Evergreen cloth, oxblood ribbon and antique gold across the December homepage. */
+html.winter-edition {
+  --paper:#183e34; --ink:#fff2d5; --soft:#d9ded0; --line:#779084; --accent:#f3c982;
+  --pine:#153b31; --red:#702a39; --brass:#dfb872;
 }
-
-/* Out of the way while the "Do not touch" ending plays, and when printing. */
-.end-crumbling .xmas-snow, .end-crumbling .xmas-corner, .end-crumbling .xmas-toggle { opacity: 0; visibility: hidden; }
-.end-crumbling .xmas-room { opacity: 0; transition: opacity .6s ease; }
-@media print { .xmas-snow, .xmas-corner, .xmas-toggle, .xmas-room { display: none !important; } }
+.winter-edition header.site-header {background:#193b31;color:var(--ink);border-bottom:1px solid var(--brass);}
+.winter-edition .site-header::before {content:"";display:block;height:5px;background:repeating-linear-gradient(122deg,#8b3443 0 9px,#e6caa0 9px 11px,#8b3443 11px 15px,#244738 15px 26px);}
+.winter-edition .site-nav,.winter-edition .hero,.winter-edition .work-section,.winter-edition .writing-section {background:#183e34;}
+.winter-edition .menu-toggle,.winter-edition .toggle {color:var(--ink);}
+.winter-edition .feature.dogwhistle,.winter-edition .feature.perk,.winter-edition .research-section,.winter-edition .about-section {
+  background:#652b38;--line:#a27877;--soft:#eadad1;
+}
+.winter-edition .feature.earshot,.winter-edition .feature.mirage,.winter-edition .audit-section {background:#214c3f;}
+.winter-edition .feature.black-mirror,.winter-edition .site-footer,.winter-edition .xmas-room {background:#102f28;}
+.winter-edition .hero-tag em,.winter-edition .work-heading em,.winter-edition .writing-section h2 em,.winter-edition .footer-call a {color:#f2ce8c;}
+.winter-edition .feature-copy>p:not(.feature-side),.winter-edition .facts dd {color:var(--soft);}
+.winter-edition .audit-row .chip.open,.winter-edition .audit-row .chip.hold {color:#ffc6af;}
+.winter-edition .audit-row .chip.ok {color:#c1e3c0;}
+.winter-edition option {background:#183e34;color:#fff2d5;}
+.winter-edition .feature-graph :is(.study-drawing,.mirror-drawing) {background:#e2e4ce;box-shadow:0 0 0 1px #aaa888;}
+.winter-edition .feature-graph :is(.study-drawing,.mirror-drawing) {--ink:#21382e;--soft:#44554a;--accent:#903744;}
+.winter-edition .section-marker,.winter-edition .small-label,.winter-edition .xmas-marker {color:#f0cc8e;}
+.winter-edition .section-marker::after,.winter-edition .xmas-marker::after {background:#b39769;}
+/* Ornaments sit alongside headings, outside their scroll-fragment layers. */
+.winter-edition .study-intro {display:grid;grid-template-columns:auto 1fr;column-gap:clamp(5px,1.2vw,18px);align-items:center;}
+.winter-edition .study-intro .feature-title {grid-area:1/1;min-width:0;}
+.winter-edition .study-intro .feature-side {grid-column:1/-1;}
+.winter-edition .study-intro::after,.winter-edition .site-brand::after,.winter-edition .atlas-name strong::after {
+  content:"";display:inline-block;background-image:url(winter-trimmings.svg);background-size:300% 100%;background-position:var(--ornament,0%) center;background-repeat:no-repeat;
+}
+.winter-edition .study-intro::after {grid-area:1/2;width:clamp(32px,4.4vw,70px);aspect-ratio:1;align-self:start;}
+.winter-edition .site-brand::after {width:28px;height:28px;vertical-align:middle;margin-left:5px;}
+.winter-edition .earshot,.winter-edition .mirage,.winter-edition .atlas-entry:nth-of-type(3n+2) {--ornament:50%;}
+.winter-edition .black-mirror,.winter-edition .atlas-entry:nth-of-type(3n) {--ornament:100%;}
+.winter-edition .atlas-name strong::after {width:.98em;height:.98em;vertical-align:middle;margin-left:.3em;}
+/* An illustrated bank at the foot of the workbench, with room for the caption on phones. */
+.winter-edition .room-caption {
+  position:relative;isolation:isolate;width:100%;min-height:145px;padding:23px clamp(214px,23vw,355px) 32px var(--room-inset,4.6%);
+  align-content:center;align-items:center;justify-content:flex-start;gap:6px 18px;
+  background:#652b38;border-bottom:2px solid #d5bb89;color:#fff2d5;
+}
+.winter-edition .room-caption::after {content:"";position:absolute;right:0;bottom:0;width:clamp(215px,28vw,350px);aspect-ratio:350/160;background:url(winter-snowman.svg) bottom right/contain no-repeat;pointer-events:none;z-index:-1;}
+.winter-edition .room-caption::before {content:"";position:absolute;inset:auto 0 0;height:8px;z-index:-1;background:#dce5d6;clip-path:polygon(0 75%,6% 25%,14% 77%,24% 39%,33% 83%,45% 33%,53% 60%,69% 45%,81% 70%,95% 30%,100% 65%,100% 100%,0 100%);}
+.winter-edition .room-caption .small-label {width:100%;}
+.winter-edition .workbench-hint {margin-left:0;color:#edddd3;}
+.xmas-toggle {background:transparent;border:0;border-bottom:1px dotted #d7bc99;padding:4px 0;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 12px var(--sans);}
+.xmas-toggle svg {width:11px;fill:#edd3a5;}
+.xmas-snow {position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+.living-stage:is(.motion-fragmenting,.motion-gone) .xmas-snow,.xmas-snow[hidden] {visibility:hidden;}
+.end-crumbling .xmas-room,.end-crumbling .xmas-snow {visibility:hidden;}
+@media(max-width:640px){
+  .winter-edition .room-caption {padding:16px 106px 18px 18px;min-height:124px;gap:6px 12px;}
+  .winter-edition .room-caption::after {width:163px;right:0;}
+  .winter-edition .study-intro {grid-template-columns:minmax(0,max-content) minmax(28px,1fr);}
+  .winter-edition .study-intro .feature-title {font-size:clamp(34px,10vw,55px);}
+  .winter-edition .study-intro::after {width:30px;}
+}
+@media print {.xmas-toggle,.xmas-room,.xmas-snow,.room-caption::after,.room-caption::before{display:none!important;}}

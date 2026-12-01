@@ -1,7 +1,4 @@
-/* Christmas, from 1 December to 6 January (by the visitor's own date). Outside those dates
-   this file does nothing, so the page goes back to normal by itself and returns next December.
-   It adds pixel snow with an on/off button, a snowman and a tree in the bottom corners, and a
-   cozy room after "The person behind the work" whose gifts open AI safety sites. */
+/* Seasonal homepage treatment, December 1 through January 6. */
 (() => {
   'use strict';
 
@@ -18,7 +15,7 @@
     { name: 'International AI Safety Report', note: 'The 2026 global scientific assessment', url: 'https://internationalaisafetyreport.org/' }
   ];
 
-  const root = document.documentElement;
+  document.documentElement.classList.add('winter-edition');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const store = {
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },
@@ -75,37 +72,37 @@
 
   const W = 256, H = 144;
   const C = {
-    wall: '#222a48', wallDot: '#2b3456', wallTop: '#1b2140',
+    wall: '#38443f', wallDot: '#435047', wallTop: '#2c3631',
     rail: '#6b4532', railHi: '#8a5a3e', panel: '#3a2925', panelLine: '#2b1e1b', panelHi: '#4b352f', base: '#2b1e1b',
     floor: ['#56382a', '#5e3d2c', '#513426', '#63412f'], floorLine: '#36231a', floorHi: '#6c4733',
     frame: '#6b4532', frameHi: '#8a5a3e', frameShade: '#4c2f22',
-    sky: ['#111a3c', '#152049', '#1a2756', '#213066'], moon: '#f4e6a8', star: '#e8e2cf',
-    house: '#2a2440', houseLit: '#ffcf73', snow: '#e6edf5', snowShade: '#a9b8cc',
-    wire: '#151a30', bulbOff: '#4b4f63', lights: ['#ffe08a', '#ff9b6a', '#9be7ff', '#b5f28a', '#ff8fbf'],
-    wreath: '#245f3b', wreathMid: '#2f7a4c', wreathHi: '#43966a', berry: '#e2483b', bow: '#d23b30', bowHi: '#ef6150', bowDark: '#8f241d',
+    sky: ['#1e3039', '#263b42', '#30454b', '#405351'], moon: '#e8d5ae', skyStar: '#e4dcc6',
+    house: '#303c39', houseLit: '#d9b47a', snow: '#dedbc9', snowShade: '#a6b2a7',
+    wire: '#222c27', bulbOff: '#796f54', lights: ['#ebd5a5', '#d4ac73', '#f0dcb2', '#c89a68', '#e1c392'],
+    wreath: '#384c3f', wreathMid: '#526955', wreathHi: '#789079', berry: '#9d5448', bow: '#994e41', bowHi: '#bd7560', bowDark: '#66392f',
     stone: ['#7d736c', '#73695f', '#857a71', '#6c635b'], stoneHi: '#988c81', mortar: '#4f4741', stoneDark: '#3d3632',
     firebox: '#120b0a', brick: '#241310', hearth: '#5e554e', hearthHi: '#7a6f66',
     mantel: '#6b4532', mantelHi: '#8f5f42', mantelShade: '#4c2f22', mantelDeep: '#2e1d16',
-    fire: ['#fff0b5', '#ffc44d', '#ff8a2e', '#e24b2b'], log: '#5b3a24', logHi: '#7d5233', logEnd: '#b08a5e', grate: '#26262c',
+    fire: ['#fff1bf', '#eab770', '#d98e51', '#b8613d'], log: '#5b3a24', logHi: '#7d5233', logEnd: '#b08a5e', grate: '#26262c',
     candle: '#efe3c8', candleShade: '#c9b994',
-    tree: '#1f5b3a', treeHi: '#2c7a4b', treeHi2: '#43966a', treeShade: '#174a2f', treeDeep: '#0e3020', trunk: '#5b3a24',
-    star: '#ffd65a', starHi: '#fff3b8', garland: '#e9c46a', skirt: '#a8392f', skirtHi: '#c8463a', trim: '#f4f1ea',
-    baubles: ['#e2483b', '#f2c230', '#5aa9e6', '#e98aa6', '#f4f1ea', '#b06cd1'],
+    tree: '#3d5848', treeHi: '#526f57', treeHi2: '#789079', treeShade: '#304736', treeDeep: '#24362b', trunk: '#5b3a24',
+    star: '#c8a260', starHi: '#f1dbac', garland: '#b39967', skirt: '#73453c', skirtHi: '#995344', trim: '#e6dfca',
+    baubles: ['#9d5448', '#c9a569', '#8a9b89', '#b98264', '#e6dfca', '#a45f4a'],
     sofa: '#ad593e', sofaHi: '#c4704f', sofaShade: '#8d4632', sofaDeep: '#6a3123', wood: '#2e1d16',
-    sofa2: '#3e6074', sofa2Hi: '#557c90', sofa2Shade: '#2f4a5c', sofa2Deep: '#213c4b',
-    pillow: '#e7c79a', pillowShade: '#c9a774', blanket: '#2f6f6a', blanketShade: '#24564f', blanketStripe: '#e7c79a',
-    rugBorder: '#8f3a30', rug: '#6e2a27', rugRing: '#c9a25c',
+    sofa2: '#506563', sofa2Hi: '#6a7c76', sofa2Shade: '#404e49', sofa2Deep: '#2e3e3a',
+    pillow: '#e7c79a', pillowShade: '#c9a774', blanket: '#516357', blanketShade: '#394d43', blanketStripe: '#e7c79a',
+    rugBorder: '#855443', rug: '#633d33', rugRing: '#b39669',
     cat: '#8b8e99', catHi: '#a7aab3', catShade: '#6c6f7a', catWhite: '#e9e6df', catLine: '#3b3d47',
-    outline: '#1a1420', hover: '#dc977a', mug: '#efe3c8'
+    outline: '#282823', hover: '#ebd5aa', mug: '#efe3c8'
   };
 
   const GIFT_LOOK = [
-    { box: '#c8463a', hi: '#df6a56', shade: '#9c3329', ribbon: '#f2c230', ribbonShade: '#c99a1c' },
-    { box: '#2f7a4e', hi: '#43966a', shade: '#225c3a', ribbon: '#e2483b', ribbonShade: '#ad3329', dots: '#9ed3a6' },
-    { box: '#3e6aa8', hi: '#5a86c2', shade: '#2c4f80', ribbon: '#f4f1ea', ribbonShade: '#c9c3b5' },
-    { box: '#e0a93a', hi: '#f0c45e', shade: '#b5832a', ribbon: '#c8463a', ribbonShade: '#9c3329', dots: '#fff0c2' },
-    { box: '#efe3c8', hi: '#fff8ea', shade: '#cdbd9c', ribbon: '#2f7a4e', ribbonShade: '#225c3a', dots: '#c8463a' },
-    { box: '#7a4f9a', hi: '#9469b5', shade: '#5c3a76', ribbon: '#f2c230', ribbonShade: '#c99a1c' }
+    { box: '#995344', hi: '#be8670', shade: '#6c3d35', ribbon: '#c9a569', ribbonShade: '#997a50' },
+    { box: '#586e57', hi: '#789079', shade: '#3b5243', ribbon: '#9d5448', ribbonShade: '#81473d', dots: '#a9ac88' },
+    { box: '#647779', hi: '#91a09a', shade: '#475b58', ribbon: '#e6dfca', ribbonShade: '#c9c3b5' },
+    { box: '#b49261', hi: '#d9bc8e', shade: '#927451', ribbon: '#995344', ribbonShade: '#6c3d35', dots: '#fff0c2' },
+    { box: '#efe3c8', hi: '#fff8ea', shade: '#cdbd9c', ribbon: '#586e57', ribbonShade: '#3b5243', dots: '#995344' },
+    { box: '#89624f', hi: '#ae8b71', shade: '#68473d', ribbon: '#c9a569', ribbonShade: '#997a50' }
   ];
   // Back row first, front row last, so the front gifts sit on top.
   const GIFT_SPOTS = [
@@ -170,7 +167,7 @@
       P.fill(cx - half, y, half * 2 + 1, 1, C.sky[Math.min(3, Math.floor((y - top) / 12))]);
     }
     [[24, 20], [29, 15], [41, 31], [22, 33], [47, 27], [38, 17], [27, 41], [45, 40]].forEach(([x, y], i) => {
-      if (still || (t + i * 3) % 11 !== 0) P.dot(x, y, C.star);
+      if (still || (t + i * 3) % 11 !== 0) P.dot(x, y, C.skyStar);
     });
     P.ellipse(42, 22, 3, 3, C.moon);
     P.ellipse(44, 21, 3, 3, C.sky[0]);
@@ -289,9 +286,9 @@
       P.fill(x + 6, 55, 1, 8, shade); P.fill(x + 9, 63, 1, 3, shade);
       P.fill(x, 51, 8, 4, C.trim); P.fill(x, 54, 8, 1, '#cfc9bb');
     };
-    stocking(99, '#c8463a', '#9c3329');
-    stocking(115, '#2f7a4e', '#225c3a');
-    stocking(131, '#efe3c8', '#cdbd9c', '#c8463a');
+    stocking(99, '#995344', '#6c3d35');
+    stocking(115, '#586e57', '#3b5243');
+    stocking(131, '#efe3c8', '#cdbd9c', '#995344');
   }
 
   function drawRug(P) {
@@ -412,7 +409,7 @@
       const colour = C.baubles[i % C.baubles.length];
       P.dot(x, y - 2, C.garland);
       P.fill(x - 1, y - 1, 3, 3, colour); P.fill(x - 2, y, 5, 1, colour); P.fill(x, y + 2, 1, 1, colour);
-      P.dot(x - 1, y - 1, '#ffffff');
+      P.dot(x - 1, y - 1, C.trim);
       P.glow(0.35, () => P.fill(x, y + 1, 2, 1, '#000'));
     });
     // Twinkling lights.
@@ -463,8 +460,8 @@
     if (opened) {
       // Open: dark inside, a little light, and the lid set to one side.
       P.fill(x + 2, y + 4, w - 4, 2, C.outline);
-      P.glow(0.35, () => { P.fill(x + 4, y - 4, 2, 8, '#fff3b8'); P.fill(x + w - 7, y - 6, 2, 10, '#fff3b8'); P.fill(rx, y - 8, 2, 12, '#fff3b8'); });
-      P.dot(rx - 3, y - 2, '#fff3b8'); P.dot(rx + 4, y - 5, '#ffffff'); P.dot(rx + 1, y - 9, '#ffe08a');
+      P.glow(0.35, () => { P.fill(x + 4, y - 4, 2, 8, '#f1dbac'); P.fill(x + w - 7, y - 6, 2, 10, '#f1dbac'); P.fill(rx, y - 8, 2, 12, '#f1dbac'); });
+      P.dot(rx - 3, y - 2, '#f1dbac'); P.dot(rx + 4, y - 5, C.trim); P.dot(rx + 1, y - 9, '#ebd5a5');
       const ly = y - 7, lx = x + 3;
       P.fill(lx, ly, w, 4, edge); P.fill(lx + 1, ly + 1, w - 2, 2, look.box); P.fill(lx + 1, ly + 1, w - 2, 1, look.hi);
       P.fill(lx + Math.floor(w / 2) - 1, ly + 1, 2, 2, look.ribbon);
@@ -522,17 +519,18 @@
       <div class="xmas-marker">Season’s greetings</div>
       <div class="xmas-head"><h2 id="xmas-title">Pull up a seat. <em class="xmas-nowrap">Open a gift.</em></h2>
         <p>Six gifts under the tree. Each one opens a good place to start learning about AI safety.</p></div>
-      <div class="xmas-scroller"><div class="xmas-stage">
+      <div class="xmas-print"><div class="xmas-stage">
         <canvas width="${W}" height="${H}" aria-hidden="true"></canvas>
         <div class="xmas-gifts" role="group" aria-label="Gifts under the tree"></div>
       </div></div>
-      <p class="xmas-hint"><span class="hint-wide">Point at a gift to see what’s inside. Each one opens in a new tab.</span><span class="hint-narrow">Swipe to look around. Tap a gift to open it in a new tab.</span></p>
+      <details class="xmas-index"><summary>Browse the six gifts</summary>
+        <ol aria-label="AI safety resources"></ol>
+      </details>
     </div>`;
     about.after(section);
 
     const canvas = section.querySelector('canvas');
-    const stage = section.querySelector('.xmas-stage');
-    const scroller = section.querySelector('.xmas-scroller');
+    const index = section.querySelector('.xmas-index ol');
     const giftLayer = section.querySelector('.xmas-gifts');
     const P = painter(canvas.getContext('2d'));
     const state = { hover: -1, opened: new Set(), still: reduceMotion.matches };
@@ -565,24 +563,19 @@
       link.addEventListener('blur', () => point(false));
       link.addEventListener('click', () => { state.opened.add(i); render(); });
       giftLayer.append(link);
-    });
 
-    // Whole-number scaling keeps the pixels square. Phones get a wider room they can swipe.
-    let centred = false;
-    const fit = () => {
-      const available = section.querySelector('.wrap').clientWidth;
-      const scale = Math.min(4, Math.floor(available / W));
-      const narrow = scale < 2;
-      section.classList.toggle('is-narrow', narrow);
-      stage.style.width = `${(narrow ? 3 : scale) * W}px`;
-      if (narrow && !centred) {
-        scroller.scrollLeft = TREE_X * 3 - scroller.clientWidth / 2;
-        centred = true;
-      }
-      if (!narrow) centred = false;
-    };
-    fit();
-    addEventListener('resize', fit);
+      const item = document.createElement('li');
+      const resource = document.createElement('a');
+      resource.href = gift.url;
+      resource.target = '_blank';
+      resource.rel = 'noopener';
+      resource.innerHTML = '<strong></strong><span></span>';
+      resource.querySelector('strong').textContent = gift.name;
+      resource.querySelector('span').textContent = gift.note;
+      resource.addEventListener('click', () => { state.opened.add(i); render(); });
+      item.append(resource);
+      index.append(item);
+    });
 
     // Animate at about 8 frames a second, only while the room is on screen.
     let timer = 0, visible = false;
@@ -597,91 +590,12 @@
     render();
   }
 
-  /* ---------- Corner snowman and tree ---------- */
-
-  function drawSnowman(P) {
-    const line = '#2b3350', snow = '#f7f9fc', shade = '#c8d3e2';
-    const ball = (cx, cy, r) => {
-      P.ellipse(cx, cy, r + 1, r + 1, line);
-      P.ellipse(cx, cy, r, r, shade);
-      P.ellipse(cx - 1, cy - 1, r - 1, r - 1, snow);
-    };
-    P.ellipse(11, 30, 10, 1, line); P.ellipse(11, 30, 9, 0, shade);
-    ball(11, 24, 5);
-    ball(11, 16, 4);
-    ball(11, 9, 3);
-    // Stick arms.
-    P.sprite(1, 10, ['.b....', '..b...', 'b..b..', '.b..b.', '.....b'], { b: '#6b4532' });
-    P.sprite(15, 10, ['....b.', '...b..', '..b..b', '.b..b.', 'b.....'], { b: '#6b4532' });
-    // Hat.
-    P.fill(8, 1, 7, 4, '#1c1d26'); P.fill(9, 1, 1, 3, '#3a3c4d'); P.fill(8, 4, 7, 1, '#c8463a');
-    P.fill(6, 5, 11, 1, '#1c1d26');
-    // Face.
-    P.dot(10, 8, line); P.dot(12, 8, line);
-    P.fill(11, 10, 3, 1, '#f08a2c'); P.dot(13, 10, '#d96a1c');
-    P.dot(9, 11, line); P.dot(11, 12, line); P.dot(13, 11, line);
-    // Scarf and buttons.
-    P.fill(7, 12, 9, 2, '#c8463a'); P.fill(7, 13, 9, 1, '#9c3329');
-    P.fill(13, 14, 2, 5, '#c8463a'); P.fill(14, 14, 1, 5, '#9c3329'); P.dot(13, 19, '#c8463a');
-    P.dot(11, 16, line); P.dot(11, 18, line); P.dot(11, 23, line); P.dot(11, 26, line);
-  }
-
-  function drawCornerTree(P) {
-    const cx = 11, line = '#12321f';
-    P.fill(6, 26, 11, 6, '#ad593e'); P.fill(5, 25, 13, 2, '#c46f51'); P.fill(16, 27, 1, 5, '#8d4632');
-    P.fill(5, 24, 13, 1, line);
-    P.fill(10, 23, 3, 2, '#5b3a24');
-    const tiers = [[15, 23, 4, 10], [9, 17, 3, 8], [4, 11, 1, 6]];
-    tiers.forEach(([y0, y1, w0, w1]) => {
-      for (let y = y0; y <= y1; y++) {
-        const half = Math.round(w0 + ((w1 - w0) * (y - y0)) / (y1 - y0));
-        P.fill(cx - half - 1, y, half * 2 + 3, 1, line);
-      }
-      P.fill(cx - w1, y1 + 1, w1 * 2 + 1, 1, line);
-    });
-    tiers.forEach(([y0, y1, w0, w1]) => {
-      for (let y = y0; y <= y1; y++) {
-        const half = Math.round(w0 + ((w1 - w0) * (y - y0)) / (y1 - y0));
-        P.fill(cx - half, y, half * 2 + 1, 1, '#1f5b3a');
-        P.fill(cx - half, y, Math.max(1, Math.round(half * 0.6)), 1, '#2c7a4b');
-        P.fill(cx + Math.round(half * 0.5), y, half - Math.round(half * 0.5) + 1, 1, '#174a2f');
-      }
-      P.fill(cx - w0 - 1, y0, 3, 1, '#f7f9fc');
-    });
-    [[7, 21, '#e2483b'], [14, 19, '#f2c230'], [10, 15, '#5aa9e6'], [13, 12, '#e2483b'], [9, 9, '#f2c230'], [15, 22, '#e98aa6']]
-      .forEach(([x, y, colour]) => { P.fill(x, y, 2, 2, colour); P.dot(x, y, '#ffffff'); });
-    P.sprite(cx - 2, 0, ['..s..', 'sssss', '.sss.', '.s.s.'], { s: '#ffd65a' });
-  }
-
-  function buildCorners() {
-    const make = (className, draw) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 22;
-      canvas.height = 32;
-      canvas.className = `xmas-corner ${className}`;
-      canvas.setAttribute('aria-hidden', 'true');
-      draw(painter(canvas.getContext('2d')));
-      document.body.append(canvas);
-    };
-    make('xmas-snowman', drawSnowman);
-    make('xmas-tree', drawCornerTree);
-    // Step the corners aside near the room and the footer, where they would crowd the page.
-    const near = new Set();
-    const watch = new IntersectionObserver(entries => {
-      entries.forEach(entry => (entry.isIntersecting ? near.add(entry.target) : near.delete(entry.target)));
-      root.classList.toggle('xmas-away', near.size > 0);
-    }, { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('#christmas, .site-footer').forEach(el => watch.observe(el));
-  }
-
-  /* ---------- Snow over the page ---------- */
-
   function buildSnow() {
     const SCALE = 3;
     const canvas = document.createElement('canvas');
     canvas.className = 'xmas-snow';
     canvas.setAttribute('aria-hidden', 'true');
-    document.body.append(canvas);
+    document.querySelector('.living-stage').append(canvas);
     const ctx = canvas.getContext('2d');
     let flakes = [], raf = 0, last = 0;
     const flake = anywhere => ({
@@ -693,8 +607,8 @@
       sway: 0.6 + Math.random() * 2.4
     });
     const size = () => {
-      canvas.width = Math.ceil(innerWidth / SCALE);
-      canvas.height = Math.ceil(innerHeight / SCALE);
+      canvas.width = Math.max(1, Math.ceil(canvas.getBoundingClientRect().width / SCALE));
+      canvas.height = Math.max(1, Math.ceil(canvas.getBoundingClientRect().width * 470 / 836 / SCALE));
       const count = Math.min(140, Math.round((canvas.width * canvas.height) / 1000));
       flakes = flakes.slice(0, count);
       while (flakes.length < count) flakes.push(flake(true));
@@ -710,7 +624,7 @@
         const x = Math.round(f.x + Math.sin(f.phase) * f.sway), y = Math.round(f.y), s = f.big ? 2 : 1;
         ctx.fillStyle = 'rgba(52,72,110,.38)';
         ctx.fillRect(x + 1, y + 1, s, s);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = 'rgba(253,248,225,.8)';
         ctx.fillRect(x, y, s, s);
       });
       raf = requestAnimationFrame(step);
@@ -718,12 +632,22 @@
     size();
     let resizeTimer = 0;
     addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(size, 150); });
-    return on => {
+    let active = false;
+    let visible = false;
+    const sync = () => {
       cancelAnimationFrame(raf);
+      if (active && visible && !document.hidden) {
+        last = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    };
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas.parentElement);
+    document.addEventListener('visibilitychange', sync);
+    return on => {
+      active = on;
       canvas.hidden = !on;
-      if (!on) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
-      last = performance.now();
-      raf = requestAnimationFrame(step);
+      if (on) size();
+      sync();
     };
   }
 
@@ -736,7 +660,7 @@
     let rects = '';
     icon.forEach((row, y) => [...row].forEach((c, x) => { if (c === '#') rects += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }));
     button.innerHTML = `<svg viewBox="0 0 7 7" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg><span></span>`;
-    document.body.append(button);
+    document.querySelector('.room-caption').append(button);
     const show = on => {
       setSnow(on);
       button.setAttribute('aria-pressed', String(on));
@@ -754,6 +678,6 @@
   }
 
   buildRoom();
-  buildCorners();
+
   buildSnowToggle(buildSnow());
 })();

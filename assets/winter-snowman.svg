@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 160">
+<defs>
+ <radialGradient id="snow" cx=".32" cy=".24" r=".87"><stop stop-color="#fff8df"/><stop offset=".57" stop-color="#f4f0dc"/><stop offset=".84" stop-color="#d4ddce"/><stop offset="1" stop-color="#9eb9ae"/></radialGradient>
+ <linearGradient id="hat" x2=".9" y2="1"><stop stop-color="#cf5147"/><stop offset=".6" stop-color="#973833"/><stop offset="1" stop-color="#63262a"/></linearGradient>
+ <pattern id="ribs" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M1 0v5" stroke="#ffbc91" opacity=".42" stroke-width="1.2"/></pattern>
+ <pattern id="grain" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M2 4l1-.5m3-2h.6" stroke="#879c8b" opacity=".43" stroke-width=".8"/></pattern>
+ <path id="body" d="M245 90c-12 0-25 7-31 17-10 18-8 35 6 43 12 8 47 8 63 0 13-7 14-20 7-35-6-14-22-26-45-25z"/>
+ <path id="head" d="M224 77c-2-16 9-30 24-32 16-2 29 7 31 22 2 14-9 29-26 31-14 2-28-5-29-21z"/>
+</defs>
+<!-- Windblown snow curling around the base and across the edge of the page. -->
+<path d="M0 156c29 0 37-3 52-5 26-4 43 3 67-3 25-6 34-14 62-12 19 2 27 3 43-1 44-11 78-14 126-7v32H0z" fill="#a8c1b4"/>
+<path d="M0 157c22 0 42-4 63-4 26 0 44 0 68-7 23-7 37-11 56-8 33 6 65-7 90-9 31-3 51-5 73-2v28c-58-7-77 2-120 1-57-2-81-3-123 2L0 160z" fill="#eceede"/>
+<g stroke="#7b6045" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m219 111-23-16-18-1m20 3-6-15m93 27 22-22 14-4m-15 6 4-15" stroke-width="3.5"/><path d="m189 94-6-6m9-3-6-5m125 0 5-4" stroke-width="2"/></g>
+<use href="#body" fill="url(#snow)"/><use href="#body" fill="url(#grain)"/>
+<use href="#head" fill="url(#snow)"/><use href="#head" fill="url(#grain)"/>
+<g fill="#35443a"><ellipse cx="234" cy="70" rx="2" ry="2.6"/><ellipse cx="247" cy="68" rx="2.3" ry="2.8"/><circle cx="234" cy="80" r="1.1"/><circle cx="238" cy="82" r="1.3"/><circle cx="243" cy="82" r="1.3"/><circle cx="248" cy="80" r="1"/></g>
+<path d="M237 73q1-3 4-2t1 5l-20 2z" fill="#d37c3f"/>
+<path d="M223 60c-3-8-1-21 7-31q11-15 26-11c13 4 17 16 17 29l4 6z" fill="url(#hat)"/>
+<path d="M228 52q-1-17 12-29m-4 28q0-19 10-28m-2 27q3-14 7-26m3 25 3-21m5 19-1-17" fill="none" stroke="#df8070" stroke-width="1.6"/>
+<path id="band" d="M222 56q21-11 51-11l3 10q-28 1-52 12z" fill="#a73937"/><use href="#band" fill="url(#ribs)"/>
+<path d="m249 18-4-1-1-4 2-2-1-3 4-1 1-3 4 1 3-1 2 3 4 1v4l2 2-3 3-1 3-4-1-3 2z" fill="#e9d9b0"/>
+<path d="M226 91q21 10 48-4l4 8q-25 17-54 4z" fill="#9f3938"/><path d="M225 94q23 11 51-4" fill="none" stroke="#efc58c" stroke-width="2"/>
+<path d="M267 94q3 12 17 17l-4 11q-20-9-23-25z" fill="#b9403d"/>
+<path d="m273 106 6-5m-1 9 6-6m-4 14-2 5m6-3-1 5" fill="none" stroke="#f2d0a3" stroke-width="2"/>
+<g fill="#414d40"><circle cx="245" cy="111" r="3.1"/><circle cx="244" cy="125" r="3.4"/><circle cx="247" cy="139" r="3.6"/></g>
+<!-- Tiny winter bird perched on the twig. -->
+<path d="m177 93-12-4 8-1q-1-6 5-7l1-5 4 4q6 0 6 5l4 2-5 1q-2 7-11 5z" fill="#ba4a40"/><path d="m175 86 8 1-6 4z" fill="#7f3133"/><circle cx="185" cy="84" r="1" fill="#172d26"/>
+<path d="M164 151q18-6 40-4m66 7q22-5 53-4m-209 6 22-4" stroke="#b7cabc" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>
