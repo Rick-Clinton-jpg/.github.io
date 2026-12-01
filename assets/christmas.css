@@ -1,0 +1,57 @@
+/* Christmas layer. assets/christmas.js only adds these elements from 1 December to 6 January. */
+
+/* Cozy room, after "The person behind the work". */
+.xmas-room { background: #1E2724; color: #F1EDE3; padding: 0 0 95px; }
+.xmas-marker { display: flex; align-items: center; gap: 20px; padding: 24px 0; border-top: 1px solid #AEB9B1; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .15em; }
+.xmas-marker::after { content: ""; height: 1px; background: #69746D; flex: 1; }
+.xmas-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin: 35px 0 42px; }
+.xmas-head h2 { font: 400 clamp(52px, 7vw, 105px)/.98 var(--serif); letter-spacing: -.035em; margin: 0; max-width: 900px; }
+.xmas-nowrap { white-space: nowrap; }
+.xmas-head p { max-width: 34ch; margin: 0 0 6px; color: #BBC8BC; font-size: 14px; }
+.xmas-scroller { display: flex; justify-content: center; }
+.xmas-stage { position: relative; z-index: 41; flex: none; aspect-ratio: 16 / 9; width: 100%; background: #141a2e; box-shadow: 0 0 0 1px #3C4843, 0 34px 90px -40px rgba(255, 138, 60, .45); }
+.xmas-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.xmas-gifts { position: absolute; inset: 0; }
+.xmas-gift { position: absolute; display: block; border-radius: 3px; -webkit-tap-highlight-color: transparent; }
+.xmas-gift:hover { text-decoration: none; }
+.xmas-gift:focus-visible { outline: 2px solid #DC977A; outline-offset: 2px; }
+.xmas-tag { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 2; display: grid; gap: 3px; width: max-content; max-width: 230px; padding: 8px 11px; background: #F4F1EA; color: #1C211E; border: 1px solid #1C211E; box-shadow: 3px 3px 0 #1C211E; font-size: 12px; line-height: 1.35; text-align: left; opacity: 0; translate: -50% 4px; pointer-events: none; transition: opacity .15s ease, translate .15s ease; }
+.xmas-tag b { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.xmas-gift:hover .xmas-tag, .xmas-gift:focus-visible .xmas-tag { opacity: 1; translate: -50% 0; }
+.xmas-hint { margin: 18px 0 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #AFBEB2; text-align: center; }
+.xmas-hint .hint-narrow { display: none; }
+.xmas-room.is-narrow .xmas-scroller { justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.xmas-room.is-narrow .hint-wide { display: none; }
+.xmas-room.is-narrow .hint-narrow { display: inline; }
+@media (max-width: 900px) { .xmas-head { display: block; } .xmas-head p { margin-top: 18px; } }
+@media (max-width: 640px) { .xmas-room { padding-bottom: 65px; } .xmas-head h2 { font-size: 55px; } }
+
+/* Snow over the page, under the sticky header. */
+.xmas-snow { position: fixed; inset: 0; z-index: 40; width: 100vw; height: 100vh; pointer-events: none; image-rendering: pixelated; }
+.xmas-snow[hidden] { display: none; }
+
+/* Snowman bottom-left, tree bottom-right. */
+.xmas-corner { position: fixed; bottom: 0; z-index: 45; width: 66px; height: 96px; pointer-events: none; image-rendering: pixelated; transition: opacity .35s ease, translate .35s ease; }
+.xmas-snowman { left: 10px; }
+.xmas-tree { right: 10px; }
+html.xmas-away .xmas-corner { opacity: 0; translate: 0 24px; }
+
+/* Snow on/off button. */
+.xmas-toggle { position: fixed; left: 86px; bottom: 14px; z-index: 46; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 7px 9px; border: 1px solid #1C211E; border-radius: 999px; background: #F4F1EA; color: #1C211E; box-shadow: 2px 2px 0 #1C211E; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: left .35s ease; }
+.xmas-toggle svg { fill: #3E6AA8; }
+.xmas-toggle[aria-pressed="false"] svg { fill: #9AA19C; }
+.xmas-toggle:focus-visible { outline: 2px solid #AD593E; outline-offset: 2px; }
+html.xmas-away .xmas-toggle { left: 14px; }
+
+@media (max-width: 640px) {
+  .xmas-corner { width: 44px; height: 64px; }
+  .xmas-snowman { left: 6px; }
+  .xmas-tree { right: 6px; }
+  .xmas-toggle { left: 56px; bottom: 10px; padding: 6px 9px 6px 7px; font-size: 10px; }
+  html.xmas-away .xmas-toggle { left: 10px; }
+}
+
+/* Out of the way while the "Do not touch" ending plays, and when printing. */
+.end-crumbling .xmas-snow, .end-crumbling .xmas-corner, .end-crumbling .xmas-toggle { opacity: 0; visibility: hidden; }
+.end-crumbling .xmas-room { opacity: 0; transition: opacity .6s ease; }
+@media print { .xmas-snow, .xmas-corner, .xmas-toggle, .xmas-room { display: none !important; } }
